@@ -1,6 +1,14 @@
 import VideoCard from './VideoCard.jsx';
+import ProgressTracker from './ProgressTracker.jsx';
 
-export default function PlaylistSidebar({ videos, selectedIndex, onSelect }) {
+export default function PlaylistSidebar({
+  videos,
+  selectedIndex,
+  completedVideos,
+  completedCount,
+  onSelect,
+  onToggleCompleted,
+}) {
   return (
     <aside className="flex max-h-[calc(100vh-12rem)] min-h-[20rem] flex-col rounded-md border border-line bg-panel/80">
       <div className="border-b border-line p-4">
@@ -12,14 +20,7 @@ export default function PlaylistSidebar({ videos, selectedIndex, onSelect }) {
             {videos.length} videos
           </span>
         </div>
-        {videos.length > 0 ? (
-          <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-ink">
-            <div
-              className="h-full rounded-full bg-focus transition-all"
-              style={{ width: `${((selectedIndex + 1) / videos.length) * 100}%` }}
-            />
-          </div>
-        ) : null}
+        <ProgressTracker completedCount={completedCount} totalCount={videos.length} />
       </div>
 
       <div className="flex-1 space-y-1 overflow-y-auto p-2">
@@ -30,7 +31,9 @@ export default function PlaylistSidebar({ videos, selectedIndex, onSelect }) {
               video={video}
               index={index}
               isActive={index === selectedIndex}
+              isCompleted={Boolean(completedVideos[video.videoId])}
               onSelect={() => onSelect(index)}
+              onToggleCompleted={() => onToggleCompleted(video.videoId)}
             />
           ))
         ) : (
